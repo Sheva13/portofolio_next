@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Electric Graphite tokens (PRD §5.3). Dark is the default; light overrides via [data-theme="light"]. */
+:root {
+  color-scheme: dark;
+  --background: #171b22;
+  --surface: #242b35;
+  --elevated: #303a48;
+  --text: #f5f7fa;
+  --text-secondary: #b8c4d3;
+  --accent: #3b82f6;
+  --accent-bright: #2563eb;
+  --border: #414c5b;
+  --orb-a: rgba(37, 99, 235, 0.3);
+  --orb-b: rgba(59, 130, 246, 0.22);
+  --orb-c: rgba(29, 78, 216, 0.2);
+  --particle-color: #93c5fd;
+  --ambient-glow: rgba(59, 130, 246, 0.14);
+  --vignette: rgba(2, 6, 14, 0.42);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f5f8;
+  --surface: #ffffff;
+  --elevated: #e5eaf1;
+  --text: #172033;
+  --text-secondary: #596579;
+  --accent: #2563eb;
+  --accent-bright: #1d4ed8;
+  --border: #d8dee8;
+  --orb-a: rgba(147, 197, 253, 0.38);
+  --orb-b: rgba(191, 219, 254, 0.42);
+  --orb-c: rgba(96, 165, 250, 0.22);
+  --particle-color: #2563eb;
+  --ambient-glow: rgba(59, 130, 246, 0.1);
+  --vignette: rgba(23, 32, 51, 0.05);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Ambient background layers (see AmbientBackground.tsx): animated mesh, glowing orbs, cursor glow, vignette. */
+.ambient-mesh {
+  background:
+    radial-gradient(42% 38% at 18% 12%, var(--orb-b), transparent 70%),
+    radial-gradient(38% 34% at 82% 22%, var(--orb-c), transparent 70%),
+    radial-gradient(46% 40% at 55% 88%, var(--orb-a), transparent 72%);
+  background-size: 115% 115%, 115% 115%, 115% 115%;
+  animation: ambient-pan 34s ease-in-out infinite alternate;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  will-change: transform;
+}
+
+.ambient-orb-a {
+  width: 44vmax;
+  height: 44vmax;
+  left: -12vmax;
+  top: -16vmax;
+  background: var(--orb-a);
+  animation: ambient-drift-a 28s ease-in-out infinite alternate;
+}
+
+.ambient-orb-b {
+  width: 38vmax;
+  height: 38vmax;
+  right: -10vmax;
+  top: 8vmax;
+  background: var(--orb-b);
+  animation: ambient-drift-b 36s ease-in-out infinite alternate;
+}
+
+.ambient-orb-c {
+  width: 34vmax;
+  height: 34vmax;
+  left: 28vmax;
+  bottom: -18vmax;
+  background: var(--orb-c);
+  animation: ambient-drift-c 44s ease-in-out infinite alternate;
+}
+
+.ambient-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--ambient-glow) 0%, transparent 65%);
+  will-change: transform;
+}
+
+.ambient-vignette {
+  background: radial-gradient(90% 90% at 50% 45%, transparent 55%, var(--vignette) 100%);
+}
+
+@keyframes ambient-pan {
+  from {
+    background-position: 0% 0%, 100% 0%, 50% 100%;
+  }
+  to {
+    background-position: 18% 14%, 84% 16%, 62% 82%;
+  }
+}
+
+@keyframes ambient-drift-a {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(10%, 9%, 0) scale(1.14);
+  }
+}
+
+@keyframes ambient-drift-b {
+  from {
+    transform: translate3d(6%, 4%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-8%, 12%, 0) scale(0.94);
+  }
+}
+
+@keyframes ambient-drift-c {
+  from {
+    transform: translate3d(-6%, 6%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(9%, -6%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-mesh,
+  .ambient-orb {
+    animation: none !important;
+  }
+}
