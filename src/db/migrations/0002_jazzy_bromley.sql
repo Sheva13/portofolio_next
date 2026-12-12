@@ -1,0 +1,1 @@
+ALTER TABLE "pesan_kontak" ADD COLUMN "jalur" text DEFAULT 'umum' NOT NULL;
