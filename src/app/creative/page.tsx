@@ -10,6 +10,7 @@ import GradientText from "@/components/GradientText";
 import Lanyard from "@/components/Lanyard";
 import MagnetLines from "@/components/MagnetLines";
 import OrbitImages from "@/components/OrbitImages";
+import ScrollParallax from "@/components/ScrollParallax";
 import SectionSidebar from "@/components/SectionSidebar";
 import TargetCursor from "@/components/TargetCursor";
 import { getKarya } from "@/db/queries";
@@ -41,32 +42,34 @@ export default async function CreativePage() {
         } as CSSProperties
       }
     >
-      {/* Magnetic lines background (fixed, reacts to the cursor) */}
+      {/* Magnetic lines background (fixed canvas, drifts with scroll via parallax) */}
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <MagnetLines
-          spacing={46}
-          lineColor="#a78bfa"
-          accentColor="#fb8c72"
-          lineWidth={1.2}
-          lineHeight={12}
-          baseAngle={-8}
-          mode="attract"
-          shape="line"
-          radius={190}
-          fade={0.32}
-          edgeFade={0.3}
-          stretch={0.5}
-          inertia={0.4}
-          ripple={0.25}
-          clickPulse
-          intro
-          idle
-          maxDevicePixelRatio={1.25}
-        />
+        <ScrollParallax className="h-[140%] w-full">
+          <MagnetLines
+            spacing={46}
+            lineColor="#a78bfa"
+            accentColor="#fb8c72"
+            lineWidth={1.2}
+            lineHeight={12}
+            baseAngle={-8}
+            mode="attract"
+            shape="line"
+            radius={190}
+            fade={0.32}
+            edgeFade={0.3}
+            stretch={0.5}
+            inertia={0.4}
+            ripple={0.25}
+            clickPulse
+            intro
+            idle
+            maxDevicePixelRatio={1.25}
+          />
+        </ScrollParallax>
       </div>
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           backgroundImage:
             "radial-gradient(55% 40% at 10% 0%, rgba(167, 139, 250, 0.13), transparent 62%), radial-gradient(48% 38% at 92% 18%, rgba(251, 140, 114, 0.08), transparent 65%), radial-gradient(90% 90% at 50% 40%, transparent 55%, var(--vignette) 100%)",
