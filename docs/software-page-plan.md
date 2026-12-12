@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | Featured (kartu lebar) | Android-Auditor | Desktop, Security | C++, Qt, CMake, Android SDK/ADB, aapt2/apksigner | Repo: github.com/Sheva13/Android-Auditor |
 | Baris list | Chess Review | Web App | Next.js, React, TypeScript, Tailwind, Stockfish 19, SQLite, Node.js | Repo: github.com/Sheva13/chess_review |
-| Baris list | Klinik Gigi | Web App | Laravel/PHP, Vite | Repo: github.com/Sheva13/klinik_gigi |
+| Baris list | Klinik Gigi | Web App | Flutter (mobile), Laravel/PHP + Vite (backend) | Repo backend: github.com/Sheva13/klinik_gigi · App Flutter: github.com/wikadprly/klinikgigi |
 | Baris list | PhishLens (UAS-URL-Checker) | Web App, Security | Next.js, TypeScript, Tailwind, FastAPI, Python, PostgreSQL, scikit-learn, Docker, Pydantic | Repo: github.com/Sheva13/UAS-URL-Checker |
 | Baris list | Kompensasi Bebas Masalah | Web App | Next.js, Prisma, TypeScript, Tailwind | Repo + live: github.com/Akbarrama447/nextJS_kompensasi_bebas_masalah, https://next-js-kompensasi-bebas-masalah.vercel.app |
 
