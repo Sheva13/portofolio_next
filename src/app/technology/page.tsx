@@ -165,6 +165,7 @@ export default async function TechnologyPage() {
                   strapColor="#2563eb"
                   interactive
                   intro
+                  extend={2.2}
                 />
               </div>
             </div>

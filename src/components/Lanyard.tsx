@@ -41,6 +41,7 @@ export interface LanyardProps {
   intro?: boolean;
   className?: string;
   style?: CSSProperties;
+  extend?: number;
 }
 
 interface Settings {
@@ -64,6 +65,7 @@ interface Settings {
   breeze: number;
   interactive: boolean;
   intro: boolean;
+  extend: number;
 }
 
 interface Images {
@@ -888,6 +890,7 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  extend = 1,
   className = '',
   style
 }: LanyardProps) => {
@@ -915,7 +918,8 @@ const Lanyard = ({
     elasticity,
     breeze,
     interactive,
-    intro
+    intro,
+    extend: Math.max(1, extend)
   };
 
   useEffect(() => {
@@ -1084,9 +1088,12 @@ const Lanyard = ({
       const minimumWidth = layout.width / 0.72;
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
-      camera.aspect = aspect;
-      camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
-      camera.lookAt(0, 0, 0);
+      const extend = Math.max(1, s.extend);
+      const extendedHeight = viewHeight * extend;
+      const cameraY = -(extendedHeight - viewHeight) / 2;
+      camera.aspect = aspect / extend;
+      camera.position.set(0, cameraY, extendedHeight / 2 / Math.tan((FOV * Math.PI) / 360));
+      camera.lookAt(0, cameraY, 0);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
@@ -1120,7 +1127,7 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${s.extend}|${view.width}|${view.height}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
@@ -1412,8 +1419,10 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
+      const extend = Math.max(1, settingsRef.current?.extend ?? 1);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      renderer.setSize(view.width, Math.round(view.height * extend), false);
+      canvas.style.height = `${Math.round(view.height * extend)}px`;
       apply();
       render();
     };
@@ -1456,7 +1465,7 @@ const Lanyard = ({
   }, []);
 
   return (
-    <div ref={containerRef} className={`relative w-full h-full overflow-hidden ${className}`.trim()} style={style} />
+    <div ref={containerRef} className={`relative w-full h-full ${className}`.trim()} style={style} />
   );
 };
 

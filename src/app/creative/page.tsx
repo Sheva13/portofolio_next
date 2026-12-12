@@ -171,6 +171,7 @@ export default async function CreativePage() {
                   strapColor="#7c3aed"
                   interactive
                   intro
+                  extend={2.2}
                 />
               </div>
             </div>
