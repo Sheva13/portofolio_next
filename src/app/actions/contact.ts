@@ -71,25 +71,29 @@ async function sendContactEmail(args: {
   // Jalur utama: Resend lewat HTTPS API (jalan dari jaringan mana pun, tanpa port SMTP).
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: process.env.RESEND_FROM || "Portfolio <onboarding@resend.dev>",
-        to: [to],
-        reply_to: args.email,
-        subject,
-        text,
-      }),
-    });
-    if (!res.ok) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || "Portfolio <onboarding@resend.dev>",
+          to: [to],
+          reply_to: args.email,
+          subject,
+          text,
+        }),
+      });
+      if (res.ok) {
+        return;
+      }
       const detail = await res.text().catch(() => "");
-      throw new Error(`Resend API ${res.status}: ${detail.slice(0, 200)}`);
+      console.warn(`[contact] Resend API ${res.status}: ${detail.slice(0, 200)}; mencoba SMTP.`);
+    } catch (err) {
+      console.warn("[contact] Resend gagal dihubungi; mencoba SMTP.", err);
     }
-    return;
   }
 
   // Cadangan: SMTP (butuh port 587/465 terbuka di server produksi).
