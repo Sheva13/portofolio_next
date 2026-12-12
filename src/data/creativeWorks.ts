@@ -25,7 +25,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1865,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-3",
@@ -36,7 +36,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1867,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-4",
@@ -47,7 +47,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1867,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-8",
@@ -58,7 +58,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1050,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-10",
@@ -69,7 +69,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1050,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-12",
@@ -80,7 +80,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1050,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-15",
@@ -91,7 +91,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1050,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "dekase-17",
@@ -102,7 +102,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1400,
     height: 1050,
     tools: ["Photography"],
-    description: "Part of my DEKASE (Dewan Kesenian Semarang) photo exhibition series.",
+    description: "From the DEKASE (Dewan Kesenian Semarang) exhibition series.",
   },
   {
     id: "infografis-kesehatan-mental",
@@ -194,7 +194,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 1080,
     height: 1920,
     tools: ["Photography", "Typography"],
-    description: "A quiet night, two cans, and too much homework. Photo and typography edit from my justbored series.",
+    description: "A quiet night, two cans, and too much homework. Photo and typography edit from the justbored series.",
   },
   {
     id: "justbored-2",
@@ -204,7 +204,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 720,
     height: 1280,
     tools: ["Photography", "Typography"],
-    description: "Back to focus. Photo and typography edit from my justbored series.",
+    description: "Time to focus again. Photo and typography edit from the justbored series.",
   },
   {
     id: "justbored-3",
@@ -215,7 +215,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 720,
     height: 1280,
     tools: ["Photography", "Typography"],
-    description: "A calm place to return to. Photo and typography edit from my justbored series.",
+    description: "A calm place to return to. Photo and typography edit from the justbored series.",
   },
   {
     id: "justbored-4",
@@ -226,7 +226,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     width: 720,
     height: 1280,
     tools: ["Photography", "Typography"],
-    description: "An Eid greeting made from sky photos and typography, from my justbored series.",
+    description: "An Eid greeting made from sky photos and typography, from the justbored series.",
   },
   {
     id: "documentary-olivia",
@@ -239,7 +239,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     height: 540,
     youtubeId: "-GuXClk9w7o",
     tools: ["Video Editing", "Documentary"],
-    description: "A documentary about Hidayah Ratna Febriani, a disabled entrepreneur behind Butik Kebaya Ida Modiste, and the struggle behind her craft.",
+    description: "A short documentary about Hidayah Ratna Febriani, a tailor with a disability who built Butik Kebaya Ida Modiste in Semarang and now teaches sewing to children with disabilities in her community.",
   },
   {
     id: "techcomfest-after-movie",
@@ -284,7 +284,7 @@ export const CREATIVE_WORKS: CreativeWork[] = [
     height: 540,
     videoSrc: "/works/video/motion-2.mp4",
     tools: ["Motion Graphics"],
-    description: "A recap of our field study trip (KKL) in Bali, edited into a short motion piece.",
+    description: "A recap of a field study trip (KKL) to Bali, edited into a short motion piece.",
   },
   {
     id: "motion-3",

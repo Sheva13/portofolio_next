@@ -8,10 +8,10 @@ import DecryptedText from "@/components/DecryptedText";
 import FadeContent from "@/components/FadeContent";
 import GradientText from "@/components/GradientText";
 import Lanyard from "@/components/Lanyard";
-import LanguageToggle from "@/components/LanguageToggle";
 import MagnetLines from "@/components/MagnetLines";
 import OrbitImages from "@/components/OrbitImages";
 import SectionSidebar from "@/components/SectionSidebar";
+import TargetCursor from "@/components/TargetCursor";
 import { getKarya } from "@/db/queries";
 import { getDict } from "@/lib/lang";
 
@@ -25,8 +25,8 @@ const TOOLS = [
 export const dynamic = "force-dynamic";
 
 export default async function CreativePage() {
-  const { lang, t } = await getDict();
-  const works = await getKarya(lang);
+  const { t } = await getDict();
+  const works = await getKarya();
   const orbitImages = works
     .filter((w) => w.category === "Photography")
     .map((w) => ({ src: w.img, alt: w.title }));
@@ -94,7 +94,7 @@ export default async function CreativePage() {
           <span className="hidden text-sm font-semibold tracking-wide sm:block">
             FARREL SHEVA <span className="text-[var(--accent)]">.</span>
           </span>
-          <nav aria-label="Portfolio paths" className="flex items-center gap-5 text-sm">
+          <nav aria-label={t.common.ariaNav} className="flex items-center gap-5 text-sm">
             <Link
               href="/technology"
               className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
@@ -110,7 +110,6 @@ export default async function CreativePage() {
             >
               {t.nav.contact}
             </Link>
-            <LanguageToggle initialLang={lang} />
           </nav>
         </header>
 
@@ -244,7 +243,7 @@ export default async function CreativePage() {
               href="/technology"
               className="text-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent-bright)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
-              Software Development →
+              {t.creative.softwareDevLink}
             </Link>
             <Link
               href="/"
@@ -254,7 +253,7 @@ export default async function CreativePage() {
             </Link>
           </div>
           <div className="mt-24 md:mt-28">
-            <BackToTopSling backToTop={t.sling.backToTop} pullHint={t.sling.pullHint} />
+            <BackToTopSling backToTop={t.sling.backToTop} pullHint={t.sling.pullHint} ariaLabel={t.sling.ariaLabel} />
           </div>
         </section>
 
@@ -278,6 +277,25 @@ export default async function CreativePage() {
           </div>
         </footer>
       </div>
+
+      <TargetCursor
+        targetSelector="a, button, .cursor-target"
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#ffffff"
+        spinDuration={2.4}
+        hoverDuration={0.2}
+        parallaxOn
+        hideDefaultCursor={true}
+        size={20}
+        cornerSize={7}
+        thickness={2}
+        padding={6}
+        matchRadius={false}
+        dotSize={3}
+        blendMode="difference"
+        showLabel={false}
+        clickEffect
+      />
     </main>
   );
 }

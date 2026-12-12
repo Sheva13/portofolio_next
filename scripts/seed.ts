@@ -80,71 +80,71 @@ const DETAIL_PROYEK: Record<
 > = {
   "android-auditor": {
     masalah:
-      "Android phones hold a lot of apps, and it is not always obvious what those apps can access or how they were signed. Checking one app at a time through settings and scattered command line tools makes it slow to gather clear evidence, especially without root access.",
+      "Phones hold a lot of apps, and it's not always obvious what each app can access or how it was signed. Checking them one by one through Settings and scattered command-line tools makes pulling together clear evidence a slow job, especially without root access.",
     peran:
-      "Solo developer. I wrote the product documents, built the desktop app, and tested it on a real phone.",
+      "Solo development, covering product documents, the desktop app, and testing on a real phone.",
     proses:
-      "I started with small technical spikes to prove the risky parts first: talking to a phone over ADB, listing third party packages, and pulling split APKs. Only after those worked on a real device did I build the app around it, with sessions, evidence files, and a job queue that can be cancelled safely.",
+      "Development started with small technical spikes to prove out the riskiest parts first: talking to a phone over ADB, listing third-party packages, and pulling split APKs. Once those worked on a real device, the app was built around them, with sessions, evidence files, and a job queue that can be cancelled safely.",
     implementasi:
-      "The app is a native desktop program written in C++ with Qt. It talks to the phone through ADB, saves each package as an immutable evidence file, pulls split APKs with a checksum for every file, and analyses what is already on disk with Android SDK tools. The core logic is kept separate from the interface so it can be tested without a display.",
+      "A native desktop app written in C++ with Qt. It talks to the phone over ADB, saves each package as an immutable evidence file, pulls split APKs with a checksum for every file, and analyzes what's already on disk using Android SDK tools. Core logic stays separate from the interface, so it can be tested without a display.",
     hasil:
-      "On a real Xiaomi phone with Android 16, it inventoried 95 third party packages in 117 milliseconds. Every package matched the phone's own list, and running the same collection again added nothing new. For a large app with 24 split files, every file arrived intact and its checksum matched the phone exactly. A static analysis of that set took about six seconds and listed its permissions, components, and signer details.",
+      "On a real Xiaomi phone running Android 16, it inventoried 95 third-party packages in 117 milliseconds, matching the phone's own list exactly. Running the same collection again added nothing new. For a large app with 24 split files, every file arrived intact with a matching checksum, and static analysis of the set took about six seconds, listing its permissions, components, and signer details.",
     keterbatasan:
-      "It does not judge whether an app is safe or malicious, and without root it cannot see everything. The current analysis is static only. Strings extraction, code metadata, and runtime behaviour are not covered yet, and the findings and report features are still on the roadmap.",
+      "It doesn't judge whether an app is safe or malicious, and without root it can't see everything. Analysis is static only for now: no strings extraction, code metadata, or runtime behavior yet, and the findings and reporting features are still on the roadmap.",
   },
   "chess-review": {
     masalah:
-      "Chess games are easy to replay but hard to learn from. After a match you often do not know exactly where things started to go wrong, or whether a move you considered in the moment was actually a good one.",
-    peran: "I built this app on my own and used it together with a friend to review our own games.",
+      "Chess games are easy to replay but hard to learn from. After a match, you often don't know exactly where things went wrong, or whether a move you thought about in the moment was actually any good.",
+    peran: "Solo development. Tested by reviewing games with a friend.",
     proses:
-      "I started by making the review flow work: import a game, step through it move by move, and follow the engine's judgement from start to finish. After that I added the parts that make reviewing easier, like saved games, progress while the analysis runs, and trying a different move on the board without changing the original game.",
+      "Development started with the review flow itself: import a game, step through it move by move, and follow the engine's judgment from start to finish. Then came the parts that make reviewing easier to live with: saved games, progress while the analysis runs, and trying a different move on the board without changing the original game.",
     implementasi:
-      "It is a web app built with Next.js and TypeScript. Stockfish, a strong chess engine, does the analysis on the computer where the app runs, and finished reviews are saved in a small local database. Everything stays on your own machine. There is no account and nothing is uploaded to a server.",
+      "A web app built with Next.js and TypeScript. Stockfish, a strong chess engine, handles the analysis right on your machine, and finished reviews are saved in a small local database. No accounts, nothing uploaded: everything stays on your own computer.",
     hasil:
-      "The app already works end to end. You can import a game from PGN text or a file, run the review, and then explore the move classifications, accuracy scores, best move suggestions, and the evaluation graph. What remains is calibration, comparing its judgements with Chess.com across a set of games and polishing the interface.",
+      "It works end to end already. Import a game from PGN text or a file, run the review, then dig into the move classifications, accuracy scores, best-move suggestions, and the evaluation graph. What's left is calibration: checking its judgments against Chess.com over a set of games and polishing the interface.",
     keterbatasan:
-      "It is a review tool, not a place to play against the computer or other people. Its accuracy scores use my own method inspired by common chess evaluation ideas, so they will not always match Chess.com exactly. It also only runs locally, so the engine has to be installed on the same computer.",
+      "It's a review tool, not a place to play against the computer or other people. The accuracy scores use a custom method, loosely based on common chess evaluation ideas, so they won't always match Chess.com exactly. It also runs locally only, so the engine has to be installed on the same machine.",
   },
   "klinik-gigi": {
     masalah:
-      "A dental clinic needs its patient visits, services, and daily operations organised in one place. Keeping that on paper or across separate chats makes it hard for staff to find information quickly and to keep records consistent.",
+      "A dental clinic has patient visits, services, and daily operations to keep track of, ideally all in one place. Spread across paper records and separate chats, that information is hard for staff to find quickly and easy to let drift out of sync.",
     peran:
-      "Backend developer on an eight person team. I built and maintained the Laravel backend that the Flutter mobile app talks to.",
+      "Backend developer on an eight-person team: built and maintained the Laravel backend the Flutter app talks to.",
     proses:
-      "Our team split the work between the mobile app and the backend. I focused on the backend side: designing how the app stores and exchanges clinic data, and keeping the interface the mobile app uses stable while the rest of the team built screens against it.",
+      "Work was split between the mobile app and the backend. Backend scope included designing how the app stores and exchanges clinic data, and keeping a stable interface for the mobile app while the rest of the team built their screens on top of it.",
     implementasi:
-      "The mobile app is built with Flutter. The backend in this repository is a Laravel web application that stores the clinic's data in a structured database and serves it to the app over the web, so the screens and the records behind them stay in sync.",
+      "The mobile app is built with Flutter. This repository holds the Laravel backend behind it: clinic data lives in a structured database and is served to the app over the web, keeping the screens and the records behind them in sync.",
     hasil:
-      "The backend grew across more than 200 commits alongside the mobile app built by the wider team, giving 3K Dental Care one mobile app backed by a central system for its records.",
+      "Built alongside the wider team's mobile app, it gives 3K Dental Care a single mobile app backed by one central system for its records.",
     keterbatasan:
-      "This repository is only the backend half of the project. The screens that patients and staff see live in the separate Flutter repository, and this backend has no public demo of its own.",
+      "This repository is only the backend half. The screens patients and staff actually see live in the separate Flutter repository, and this backend has no public demo of its own.",
   },
   phishlens: {
     masalah:
       "Phishing messages often look ordinary at first glance: a parcel notification, a login warning, or an email that seems to come from a bank. Many people realize too late, after clicking a link or sharing personal information.",
     peran:
-      "Built with a small team for our ethical hacking course. My part was the analysis flow that turns a link, email, or message into a verdict with a risk score and the reasons behind it.",
+      "Built with a small team for an ethical hacking course. Scope: the analysis flow that turns a link, email, or message into a verdict with a risk score and the reasons behind it.",
     proses:
-      "We split the problem into three checks, one each for links, emails, and chat or text messages. Each check looks for warning signs in its own way, then they combine into one score, so a person sees the reasons behind the result instead of a bare yes or no.",
+      "The problem was split into three checks, one each for links, emails, and chat or text messages. Each check looks for warning signs in its own way, and they combine into one score, so the result shows the reasons behind it instead of a bare yes or no.",
     implementasi:
-      "The web interface is built with Next.js, and a Python backend does the checking. Link and text analysis uses machine learning models trained for this task, while email analysis looks at sender checks and mismatched details. Everything runs through Docker, so the whole system starts with one command.",
+      "The interface is a Next.js web app, and a Python backend handles the checking. Link and text analysis uses machine learning models trained for this task, while email analysis looks at sender checks and mismatched details. Everything runs through Docker, so the whole system starts with one command.",
     hasil:
-      "A user can paste a suspicious link or message, or upload an email, and get a risk score from 0 to 100 with a list of indicators and a suggested next action. Results can be saved, filtered, and exported from a history page.",
+      "Paste a suspicious link or message, or upload an email, and you get a risk score from 0 to 100, a list of indicators, and a suggested next action. Results can be saved, filtered, and exported from the history page.",
     keterbatasan:
       "A low score is not a guarantee that something is safe. The system can still miss new tricks or flag harmless messages by mistake, and it was trained on a limited set of examples. It also never opens the links it checks, by design.",
   },
   "kompensasi-bebas-masalah": {
     masalah:
-      "Programmes like Kompensasi Bebas Masalah involve students, schedules, and attendance records that have to match up. Managing that by hand makes it easy for details to get lost between one list and the next.",
-    peran: "I built this web application with a team.",
+      "Programs like Kompensasi Bebas Masalah juggle students, schedules, and attendance records that all have to line up. Managing that by hand makes it easy for details to slip between one list and the next.",
+    peran: "Built with a team.",
     proses:
-      "As a team we first mapped how the compensation process should work for students and staff, then built the web screens and the records behind them step by step, and deployed a working version that we kept improving.",
+      "Development began by mapping out how the compensation process should work for students and staff. The screens and the records behind them were then built step by step, and a working version was shipped and continuously improved.",
     implementasi:
-      "It is a Next.js web application with its data stored through Prisma in a structured database. The app is deployed on Vercel, so staff and students can reach it from a browser without installing anything.",
+      "A Next.js web app, with data stored through Prisma in a structured database. It's deployed on Vercel, so students and staff can open it in a browser, nothing to install.",
     hasil:
-      "The finished application is deployed and reachable online, and it keeps student and programme records together in one system.",
+      "It's live online, keeping student and program records together in one system.",
     keterbatasan:
-      "The scope follows what the programme needed for the term it was built in. It was a team assignment, so some choices were made to fit the assignment rather than a production product.",
+      "Scope followed what the program needed for the term it was built in. As a team assignment, some choices fit the assignment rather than a production product.",
   },
 };
 
@@ -154,94 +154,13 @@ const DETAIL_KARYA: Record<
 > = {
   "documentary-olivia": {
     ringkasan:
-      "A short documentary about Hidayah Ratna Febriani, a tailor with a physical disability who built Butik Kebaya Ida Modiste in Semarang and now teaches sewing to disabled children in her community.",
+      "A short documentary about Hidayah Ratna Febriani, a tailor with a disability who built Butik Kebaya Ida Modiste in Semarang and now teaches sewing to children with disabilities in her community.",
     konsep:
-      "The film follows Ibu Hidayah and the butik she founded. It looks at what she struggled with while building the business, what she has achieved since, and how she now passes her sewing skills on to disabled children and opens work opportunities for them. The point she keeps returning to is simple: a disability does not stop someone from having skills and building something of their own.",
+      "The film follows Ibu Hidayah and the boutique she built. It traces what she struggled with while starting the business, what she has achieved since, and how she now passes her sewing skills on to children with disabilities and opens up work opportunities for them. The point she keeps coming back to is simple: a disability doesn't stop anyone from having skills and building something of their own.",
     peran:
-      "One of a three person production team, together with Davin Alifianda Adytia and Gilang Maulanata Pramudya.",
+      "Part of a three-person production team, alongside Davin Alifianda Adytia and Gilang Maulanata Pramudya.",
     catatanProses:
-      "Produced as a student documentary for OLIVIA XI 2026 (Olimpiade Vokasi Indonesia), supervised by Muttabik Fathul Lathief from the Electrical Engineering department at Politeknik Negeri Semarang. The whole production was supported by Ida Modiste, its staff, and the Semarang disability community.",
-  },
-};
-
-// Terjemahan Bahasa Indonesia untuk field konten di atas (--indo).
-const PROYEK_INDO: Record<
-  string,
-  {
-    ringkasanIndo: string;
-    labelStatusIndo?: string;
-    masalahIndo?: string;
-    peranIndo?: string;
-    prosesIndo?: string;
-    implementasiIndo?: string;
-    hasilIndo?: string;
-    keterbatasanIndo?: string;
-  }
-> = {
-  "android-auditor": {
-    ringkasanIndo:
-      "Aplikasi desktop yang membantumu memeriksa aplikasi Android lewat koneksi USB. Kamu bisa melihat aplikasi apa saja yang terpasang di HP, menarik file aplikasinya, dan membaca ringkasan izin serta komponennya dalam bahasa yang mudah dipahami. Semuanya bekerja tanpa root, jadi tidak ada yang perlu diubah di HP.",
-    labelStatusIndo: "Masih dikembangkan",
-    masalahIndo:
-      "HP Android menyimpan banyak aplikasi, dan tidak selalu jelas aplikasi-aplikasi itu bisa mengakses apa saja atau ditandatangani oleh siapa. Memeriksa satu aplikasi setiap kali lewat pengaturan dan alat baris perintah yang terpisah membuat pengumpulan bukti yang jelas jadi lambat, apalagi tanpa akses root.",
-    peranIndo:
-      "Dikerjakan sendiri. Aku menulis dokumen produknya, membangun aplikasi desktopnya, dan mengujinya di HP sungguhan.",
-    prosesIndo:
-      "Aku mulai dari uji teknis kecil untuk membuktikan bagian yang paling berisiko dulu: berbicara ke HP lewat ADB, mendaftarkan paket pihak ketiga, dan menarik APK yang terbagi. Setelah itu berhasil di perangkat sungguhan, barulah aku membangun aplikasinya di sekelilingnya, dengan sesi, file bukti, dan antrean pekerjaan yang bisa dibatalkan dengan aman.",
-    implementasiIndo:
-      "Aplikasinya adalah program desktop native yang ditulis dalam C++ dengan Qt. Ia berkomunikasi dengan HP lewat ADB, menyimpan setiap paket sebagai file bukti yang tidak bisa diubah, menarik APK split dengan checksum untuk setiap file, dan menganalisis isi disk dengan alat Android SDK. Logika intinya dipisah dari antarmuka supaya bisa diuji tanpa layar.",
-    hasilIndo:
-      "Di HP Xiaomi sungguhan dengan Android 16, aplikasi ini mendaftar 95 paket pihak ketiga dalam 117 milidetik. Setiap paket cocok dengan daftar dari HP itu sendiri, dan menjalankan pengumpulan yang sama lagi tidak menambah apa pun. Untuk satu aplikasi besar dengan 24 file split, semua file tiba utuh dan checksum-nya cocok persis dengan di HP. Analisis statis terhadap set itu memakan waktu sekitar enam detik dan mendaftar izin, komponen, serta detail penandatangannya.",
-    keterbatasanIndo:
-      "Aplikasi ini tidak menilai apakah sebuah aplikasi aman atau berbahaya, dan tanpa root ia tidak bisa melihat semuanya. Analisis saat ini sifatnya statis saja. Ekstraksi strings, metadata kode, dan perilaku runtime belum tercakup, dan fitur temuan serta laporan masih ada di roadmap.",
-  },
-  "chess-review": {
-    ringkasanIndo:
-      "Aplikasi analisis catur yang ditenagai Stockfish. Tempelkan atau unggah satu permainan, lalu aplikasi ini memandumu melewati setiap langkah, menunjukkan di mana permainan mulai melenceng, menyarankan langkah yang lebih baik, dan memberi skor akurasi. Dibuat untuk pemain yang ingin memahami kembali permainannya setelah bertanding.",
-    labelStatusIndo: "Sudah bisa dipakai",
-  },
-  "klinik-gigi": {
-    ringkasanIndo:
-      "Aplikasi web yang membantu klinik gigi mengelola informasi pasien dan layanan sehari-harinya dalam satu tempat.",
-  },
-  phishlens: {
-    ringkasanIndo:
-      "Alat yang membantumu mengenali indikasi phishing pada tautan, email, dan pesan teks. Kirimkan sesuatu yang mencurigakan dan kamu akan dapat skor risiko lengkap dengan alasannya, supaya kamu bisa melihat hal yang janggal sebelum mengklik atau membalas.",
-    labelStatusIndo: "Masih dikembangkan",
-  },
-  "kompensasi-bebas-masalah": {
-    ringkasanIndo:
-      "Aplikasi web untuk mengelola program Kompensasi Bebas Masalah di kampus. Aplikasi ini membantu prosesnya tetap rapi untuk mahasiswa dan staf yang terlibat. Aplikasi ini kubangun bersama tim.",
-    labelStatusIndo: "Sudah online",
-  },
-};
-
-const KARYA_INDO: Record<
-  string,
-  { ringkasanIndo?: string; konsepIndo?: string; peranIndo?: string; catatanProsesIndo?: string; subjudulIndo?: string }
-> = {
-  "documentary-olivia": {
-    subjudulIndo: "Dokumenter — OLIVIA XI 2026",
-    ringkasanIndo:
-      "Dokumenter pendek tentang Hidayah Ratna Febriani, seorang penjahit difabel yang membangun Butik Kebaya Ida Modiste di Semarang dan kini mengajarkan menjahit kepada anak-anak difabel di komunitasnya.",
-    konsepIndo:
-      "Film ini mengikuti Ibu Hidayah dan butik yang beliau bangun. Film ini melihat perjuangan beliau saat membangun usaha tersebut, pencapaian beliau sejak itu, dan bagaimana beliau sekarang meneruskan keahlian menjahitnya kepada anak-anak difabel serta membuka kesempatan kerja bagi mereka. Poin yang selalu beliau tekankan sederhana: disabilitas bukan penghalang untuk berkarya, memiliki keahlian, dan membangun usaha sendiri.",
-    peranIndo:
-      "Salah satu dari tim produksi tiga orang, bersama Davin Alifianda Adytia dan Gilang Maulanata Pramudya.",
-    catatanProsesIndo:
-      "Diproduksi sebagai dokumenter mahasiswa untuk OLIVIA XI 2026 (Olimpiade Vokasi Indonesia), dibimbing oleh Muttabik Fathul Lathief dari Jurusan Teknik Elektro Politeknik Negeri Semarang. Seluruh produksi didukung penuh oleh Ida Modiste, seluruh stafnya, dan komunitas difabel Semarang.",
-  },
-  "justbored-1": {
-    ringkasanIndo: "Malam yang sunyi, dua kaleng, dan terlalu banyak tugas. Edit foto dan typography dari seri justbored saya.",
-  },
-  "justbored-2": {
-    ringkasanIndo: "Sudah saatnya fokus lagi. Edit foto dan typography dari seri justbored saya.",
-  },
-  "justbored-3": {
-    ringkasanIndo: "Tempat yang menenangkan untuk kembali. Edit foto dan typography dari seri justbored saya.",
-  },
-  "justbored-4": {
-    ringkasanIndo: "Ucapan Idulfitri dari foto langit dan typography, dari seri justbored saya.",
+      "Made as a student documentary for OLIVIA XI 2026 (Olimpiade Vokasi Indonesia), supervised by Muttabik Fathul Lathief of Politeknik Negeri Semarang's Electrical Engineering department. Ida Modiste, its staff, and Semarang's disability community supported the whole production.",
   },
 };
 
@@ -373,7 +292,6 @@ async function main() {
           ringkasan: p.summary,
           labelStatus: p.status || null,
           ...(DETAIL_PROYEK[p.slug] ?? {}),
-          ...(PROYEK_INDO[p.slug] ?? {}),
           inisial: p.initials,
           warnaDari: p.accentFrom,
           warnaSampai: p.accentTo,
@@ -428,7 +346,6 @@ async function main() {
           judul: w.title,
           kode: w.id,
           subjudul: w.subtitle ?? null,
-          ...(KARYA_INDO[w.id] ?? {}),
           ringkasan: DETAIL_KARYA[w.id]?.ringkasan ?? w.description ?? null,
           konsep: DETAIL_KARYA[w.id]?.konsep ?? null,
           kategoriId: kategoriByName.get(workCategoryToKategori[w.category]) ?? null,

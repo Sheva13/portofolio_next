@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import DecryptedText from "@/components/DecryptedText";
 import Masonry from "@/components/Masonry";
@@ -202,14 +201,6 @@ export default function CreativeWorks({ works, t }: { works: CreativeWork[]; t: 
                 <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-white/70">{selected.description}</p>
               ) : null}
               {selected.subtitle ? <p className="mt-1 text-sm text-white/60">{selected.subtitle}</p> : null}
-              {isVideo(selected) ? (
-                <Link
-                  href={`/creative/works/${selected.id}`}
-                  className="mt-4 inline-block rounded-full bg-[var(--accent-bright)] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-                >
-                  {t.viewDetails} →
-                </Link>
-              ) : null}
             </figcaption>
           </figure>
         </div>

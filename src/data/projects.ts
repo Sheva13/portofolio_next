@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     title: "Android-Auditor",
     initials: "AA",
     summary:
-      "A desktop app that helps you inspect Android apps over a USB connection. You can browse what is installed on your phone, pull an app's files, and read a plain summary of its permissions and components. It works without root, so nothing on the phone has to be changed.",
+      "A desktop tool for looking inside Android apps over USB. It lists what's installed, pulls an app's files, and sums up its permissions and components in plain language. No root needed, and nothing on the phone gets changed.",
     status: "In development",
     categories: ["Desktop", "Security"],
     featured: true,
@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     title: "Chess Review",
     initials: "CR",
     summary:
-      "A chess analysis app powered by Stockfish. Paste or upload a game and it walks you through every move, shows where things went wrong, suggests better moves, and scores your accuracy. It is made for players who want to understand their games a little better after playing.",
+      "A Stockfish-powered app for picking apart your chess games. Import a game and it goes through every move, flags the mistakes, suggests better moves, and scores your accuracy. Made for players who want to learn from their games.",
     status: "Ready to use",
     categories: ["Web App"],
     logos: ["nextdotjs", "react", "typescript", "tailwindcss", "sqlite", "nodedotjs"],
@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     title: "Klinik Gigi",
     initials: "KG",
     summary:
-      "A Flutter mobile app for a dental clinic, built by an eight person team. This repository is the Laravel backend behind it, serving the patient and service data the app relies on.",
+      "A Flutter app built for a dental clinic by an eight-person team. This repo is its Laravel backend, serving patient and service data to the app.",
     status: "",
     categories: ["Web App"],
     logos: ["flutter", "php", "laravel", "vite", "javascript"],
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
     title: "PhishLens",
     initials: "PL",
     summary:
-      "A tool that helps you spot phishing in links, emails, and text messages. Send it something suspicious and you get a risk score with the reasons behind it, so you can see what looks off before you click or reply.",
+      "A tool that helps you spot phishing in links, emails, and text messages. Drop in something suspicious and it hands back a risk score with the reasons, so you can spot what's off before you click or reply.",
     status: "In development",
     categories: ["Web App", "Security"],
     logos: ["nextdotjs", "typescript", "tailwindcss", "python", "fastapi", "postgresql", "docker", "scikitlearn", "pydantic"],
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     title: "Kompensasi Bebas Masalah",
     initials: "KB",
     summary:
-      "A web app used to manage the Kompensasi Bebas Masalah program on campus. It helps keep the process organised for the students and staff involved. I built this one with a team.",
+      "A web app for running the campus Kompensasi Bebas Masalah program, built by a team. It keeps the whole process for students and staff in one tidy place.",
     status: "Live online",
     categories: ["Web App"],
     logos: ["nextdotjs", "react", "typescript", "tailwindcss", "prisma", "vercel"],

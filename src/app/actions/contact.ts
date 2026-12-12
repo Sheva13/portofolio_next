@@ -1,10 +1,10 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { db } from "@/db/index";
 import { pesanKontak } from "@/db/schema";
-import { dict, type Lang } from "@/lib/i18n";
+import { dict } from "@/lib/i18n";
 
 export type ContactState = {
   ok: boolean;
@@ -116,9 +116,7 @@ export async function submitContact(
   _prevState: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
-  const cookieLang = (await cookies()).get("bahasa")?.value;
-  const lang: Lang = cookieLang === "id" ? "id" : "en";
-  const t = dict[lang].errors;
+  const t = dict.en.errors;
   // Honeypot: bot biasanya mengisi field tersembunyi "website".
   if (String(formData.get("website") ?? "").trim()) {
     return { ok: true };

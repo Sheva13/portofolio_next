@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CursorGrid from "@/components/CursorGrid";
-import LanguageToggle from "@/components/LanguageToggle";
 import TargetCursor from "@/components/TargetCursor";
 import { getProyekDetail, getProyekLain } from "@/db/queries";
 import { getDict } from "@/lib/lang";
@@ -14,8 +13,8 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { lang, t } = await getDict();
-  const project = await getProyekDetail(slug, lang);
+  const { t } = await getDict();
+  const project = await getProyekDetail(slug);
   if (!project) notFound();
   const related = await getProyekLain(slug);
 
@@ -73,7 +72,6 @@ export default async function ProjectDetailPage({
           >
             {t.detailTech.backAll}
           </Link>
-          <LanguageToggle initialLang={lang} />
         </div>
 
         <div

@@ -1,11 +1,10 @@
 import Link from "next/link";
 import CursorGrid from "@/components/CursorGrid";
-import LanguageToggle from "@/components/LanguageToggle";
 import Lanyard from "@/components/Lanyard";
 import { getDict } from "@/lib/lang";
 
 export default async function Home() {
-  const { lang, t } = await getDict();
+  const { t } = await getDict();
   return (
     <main className="relative flex h-svh flex-col overflow-hidden bg-[var(--background)] text-[var(--text)]">
       {/* AmbientBackground dimatikan sementara (file tetap ada, tinggal render lagi untuk mengaktifkan) */}
@@ -34,10 +33,6 @@ export default async function Home() {
         />
       </div>
 
-      <div className="absolute right-5 top-5 z-30 md:right-10">
-        <LanguageToggle initialLang={lang} />
-      </div>
-
       <header className="relative z-10 px-6 pt-7 text-center md:pt-10">
         <div className="flex items-center justify-center gap-4">
           <span
@@ -64,7 +59,7 @@ export default async function Home() {
         </p>
       </header>
 
-      <section aria-label="Farrel Sheva Basudewa's lanyard" className="relative z-0 min-h-0 flex-1">
+      <section aria-label={t.gateway.lanyardLabel} className="relative z-0 min-h-0 flex-1">
         <p className="sr-only">{t.gateway.lanyardSr}</p>
         <Lanyard
           frontImage="/lanyard/multimedia-front.webp"
@@ -82,7 +77,7 @@ export default async function Home() {
 
       <Link
         href="/creative"
-        aria-label="Explore multimedia portfolio"
+        aria-label={t.gateway.exploreMultimedia}
         className="group absolute left-5 top-1/2 z-20 -translate-y-1/2 py-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:left-10"
       >
         <span className="whitespace-nowrap text-lg font-medium tracking-wide md:text-2xl">
@@ -102,7 +97,7 @@ export default async function Home() {
 
       <Link
         href="/technology"
-        aria-label="Explore software development portfolio"
+        aria-label={t.gateway.exploreSoftware}
         className="group absolute right-5 top-1/2 z-20 -translate-y-1/2 py-2 text-right text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:right-10"
       >
         <span className="whitespace-nowrap text-lg font-medium tracking-wide md:text-2xl">

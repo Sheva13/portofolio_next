@@ -2,12 +2,11 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import ContactForm from "@/components/ContactForm";
 import DecryptedText from "@/components/DecryptedText";
-import LanguageToggle from "@/components/LanguageToggle";
 import MagnetLines from "@/components/MagnetLines";
 import { getDict } from "@/lib/lang";
 
 export default async function CreativeContactPage() {
-  const { lang, t } = await getDict();
+  const { t } = await getDict();
   return (
     <main
       className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]"
@@ -49,22 +48,33 @@ export default async function CreativeContactPage() {
         }}
       />
 
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 md:px-10">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 md:px-10 lg:pl-32">
         <Link
-          href="/creative"
+          href="/"
           className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
-          {t.contact.backCreative}
+          ← {t.nav.gateway}
         </Link>
         <span className="hidden text-sm font-semibold tracking-wide sm:block">
           FARREL SHEVA <span className="text-[var(--accent)]">.</span>
         </span>
-        <span className="flex items-center gap-4">
-          <span aria-current="page" className="text-sm font-medium text-[var(--accent)]">
-            {t.contact.contactLabel}
+        <nav aria-label={t.common.ariaNav} className="flex items-center gap-5 text-sm">
+          <Link
+            href="/technology"
+            className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          >
+            Software
+          </Link>
+          <Link
+            href="/creative"
+            className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          >
+            Multimedia
+          </Link>
+          <span aria-current="page" className="font-medium text-[var(--accent)]">
+            {t.nav.contact}
           </span>
-          <LanguageToggle initialLang={lang} />
-        </span>
+        </nav>
       </header>
 
       <div className="relative z-10 mx-auto w-full max-w-2xl px-5 pb-24 pt-12 md:pt-16">

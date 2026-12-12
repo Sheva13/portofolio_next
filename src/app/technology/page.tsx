@@ -5,7 +5,6 @@ import DecryptedText from "@/components/DecryptedText";
 import FadeContent from "@/components/FadeContent";
 import GradientText from "@/components/GradientText";
 import Lanyard from "@/components/Lanyard";
-import LanguageToggle from "@/components/LanguageToggle";
 import LogoLoop from "@/components/LogoLoop";
 import ProjectsSection from "@/components/ProjectsSection";
 import SectionSidebar from "@/components/SectionSidebar";
@@ -17,8 +16,8 @@ import { getDict } from "@/lib/lang";
 export const dynamic = "force-dynamic";
 
 export default async function TechnologyPage() {
-  const { lang, t } = await getDict();
-  const projects = await getProyek(lang);
+  const { t } = await getDict();
+  const projects = await getProyek();
   const logoItems = await getTeknologiLogoItems();
   return (
     <main id="top" className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]">
@@ -83,7 +82,7 @@ export default async function TechnologyPage() {
           <span className="hidden text-sm font-semibold tracking-wide sm:block">
             FARREL SHEVA <span className="text-[var(--accent)]">.</span>
           </span>
-          <nav aria-label="Portfolio paths" className="flex items-center gap-5 text-sm">
+          <nav aria-label={t.common.ariaNav} className="flex items-center gap-5 text-sm">
             <span aria-current="page" className="font-medium text-[var(--accent)]">
               Software
             </span>
@@ -99,7 +98,6 @@ export default async function TechnologyPage() {
             >
               {t.nav.contact}
             </Link>
-            <LanguageToggle initialLang={lang} />
           </nav>
         </header>
 
@@ -221,7 +219,7 @@ export default async function TechnologyPage() {
             {t.tech.endHeading}
           </h2>
           <div className="mt-24 md:mt-28">
-            <BackToTopSling backToTop={t.sling.backToTop} pullHint={t.sling.pullHint} />
+            <BackToTopSling backToTop={t.sling.backToTop} pullHint={t.sling.pullHint} ariaLabel={t.sling.ariaLabel} />
           </div>
         </section>
 

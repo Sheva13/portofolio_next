@@ -10,14 +10,16 @@ function scrollToTop() {
 export default function BackToTopSling({
   backToTop = "Back to top",
   pullHint = "Pull it down… and let go.",
+  ariaLabel = "Pull down and release, or press Enter, to return to the top",
 }: {
   backToTop?: string;
   pullHint?: string;
+  ariaLabel?: string;
 }) {
   return (
     <div className="flex flex-col items-center gap-5">
       <SlingButton
-        ariaLabel="Pull down and release, or press Enter, to return to the top"
+        ariaLabel={ariaLabel}
         onSend={scrollToTop}
         axis="vertical"
         size={76}
