@@ -169,7 +169,7 @@ export default function CreativeWorks({ works, t }: { works: CreativeWork[]; t: 
                 src={`https://www.youtube-nocookie.com/embed/${selected.youtubeId}?autoplay=1&rel=0`}
                 title={selected.title}
                 className="aspect-video w-full rounded-2xl bg-black"
-                allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allow="accelerometer; autoplay; encrypted-media; fullscreen"
                 allowFullScreen
               />
             ) : selected.videoSrc ? (
@@ -178,6 +178,9 @@ export default function CreativeWorks({ works, t }: { works: CreativeWork[]; t: 
                 src={selected.videoSrc}
                 poster={selected.img}
                 controls
+                controlsList="nodownload noremoteplayback"
+                disablePictureInPicture
+                onContextMenu={(e) => e.preventDefault()}
                 autoPlay
                 playsInline
                 className="mx-auto max-h-[72vh] w-auto max-w-full rounded-2xl bg-black"
