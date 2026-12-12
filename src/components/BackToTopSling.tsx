@@ -7,7 +7,13 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 }
 
-export default function BackToTopSling() {
+export default function BackToTopSling({
+  backToTop = "Back to top",
+  pullHint = "Pull it down… and let go.",
+}: {
+  backToTop?: string;
+  pullHint?: string;
+}) {
   return (
     <div className="flex flex-col items-center gap-5">
       <SlingButton
@@ -28,10 +34,10 @@ export default function BackToTopSling() {
         onClick={scrollToTop}
         className="cursor-target text-sm font-medium text-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent-bright)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
       >
-        Back to top
+        {backToTop}
       </button>
       <p className="mt-6 text-center text-sm text-[var(--text-secondary)]">
-        Pull it down… and let go.
+        {pullHint}
       </p>
     </div>
   );

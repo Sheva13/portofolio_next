@@ -5,14 +5,21 @@ import DecryptedText from "@/components/DecryptedText";
 import FadeContent from "@/components/FadeContent";
 import GradientText from "@/components/GradientText";
 import Lanyard from "@/components/Lanyard";
+import LanguageToggle from "@/components/LanguageToggle";
 import LogoLoop from "@/components/LogoLoop";
 import ProjectsSection from "@/components/ProjectsSection";
 import SectionSidebar from "@/components/SectionSidebar";
 import TargetCursor from "@/components/TargetCursor";
 import TechText from "@/components/TechText";
-import { LOGO_LOOP_SLUGS, TECH_TITLES } from "@/data/projects";
+import { getProyek, getTeknologiLogoItems } from "@/db/queries";
+import { getDict } from "@/lib/lang";
 
-export default function TechnologyPage() {
+export const dynamic = "force-dynamic";
+
+export default async function TechnologyPage() {
+  const { lang, t } = await getDict();
+  const projects = await getProyek(lang);
+  const logoItems = await getTeknologiLogoItems();
   return (
     <main id="top" className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]">
       {/* Uneven dark backdrop: graphite base with electric-blue light pools + vignette */}
@@ -56,7 +63,14 @@ export default function TechnologyPage() {
         />
       </div>
 
-      <SectionSidebar />
+      <SectionSidebar
+        targets={[
+          { label: t.common.sidebar.top, id: "top" },
+          { label: t.common.sidebar.techStack, id: "tech-stack" },
+          { label: t.common.sidebar.projects, id: "projects" },
+          { label: t.common.sidebar.end, id: "end" },
+        ]}
+      />
 
       <div className="relative z-10">
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 md:px-10 lg:pl-32">
@@ -64,7 +78,7 @@ export default function TechnologyPage() {
             href="/"
             className="cursor-target text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
-            ← Gateway
+            ← {t.nav.gateway}
           </Link>
           <span className="hidden text-sm font-semibold tracking-wide sm:block">
             FARREL SHEVA <span className="text-[var(--accent)]">.</span>
@@ -79,6 +93,13 @@ export default function TechnologyPage() {
             >
               Multimedia
             </Link>
+            <Link
+              href="/technology/contact"
+              className="cursor-target text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            >
+              {t.nav.contact}
+            </Link>
+            <LanguageToggle initialLang={lang} />
           </nav>
         </header>
 
@@ -86,7 +107,7 @@ export default function TechnologyPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0 max-w-3xl">
               <DecryptedText
-                text="TECHNOLOGY"
+                text={t.tech.eyebrow}
                 animateOn="view"
                 speed={40}
                 scrambleColor="#3b82f6"
@@ -115,27 +136,25 @@ export default function TechnologyPage() {
                   intro="assemble"
                   introDuration={1.6}
                   className="h-full w-full"
+                  style={{ marginLeft: "-5%" }}
                 />
               </div>
               <FadeContent blur duration={0.9} delay={0.25} trigger="mount" once>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)] md:text-xl">
-                  Building{" "}
+                  {t.tech.heroBefore}
                   <GradientText
                     colors={["#60a5fa", "#3b82f6", "#2563eb"]}
                     animationSpeed={6}
                   >
-                    digital solutions
-                  </GradientText>{" "}
-                  through software development, AI, and cloud technologies — here is the work that proves it.
+                    {t.tech.heroGradient}
+                  </GradientText>
+                  {t.tech.heroAfter}
                 </p>
               </FadeContent>
             </div>
 
             <div className="relative mx-auto h-[400px] w-full max-w-[340px] md:h-[460px] lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-[50%] lg:right-[-8%] lg:h-auto lg:max-w-none">
-              <p className="sr-only">
-                Software Developer lanyard. Drag it to swing, click the card to flip it over and see the
-                skill and tools side.
-              </p>
+              <p className="sr-only">{t.tech.lanyardSr}</p>
               <div className="h-full w-full lg:pointer-events-auto">
                 <Lanyard
                   frontImage="/lanyard/software-front.webp"
@@ -160,25 +179,17 @@ export default function TechnologyPage() {
         >
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10 lg:pl-32">
             <DecryptedText
-              text="TECH STACK"
+              text={t.tech.stackLabel}
               animateOn="view"
               speed={40}
               scrambleColor="#3b82f6"
               className="text-xs font-medium uppercase tracking-[0.35em] text-[var(--accent)]"
             />
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              The tools I actually use in these projects.
-            </p>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">{t.tech.stackIntro}</p>
           </div>
           <div className="mt-7">
             <LogoLoop
-              logos={LOGO_LOOP_SLUGS.map((slug) => ({
-                src: `/tech/${slug}.svg`,
-                alt: TECH_TITLES[slug] ?? slug,
-                title: TECH_TITLES[slug] ?? slug,
-                width: 32,
-                height: 32,
-              }))}
+              logos={logoItems}
               speed={36}
               direction="left"
               logoHeight={30}
@@ -191,26 +202,26 @@ export default function TechnologyPage() {
               fadeOutWidth={90}
               labels="hover"
               muted={0.25}
-              ariaLabel="Technologies I use"
+              ariaLabel={t.tech.stackIntro}
             />
           </div>
         </section>
 
-        <ProjectsSection />
+        <ProjectsSection projects={projects} t={t.projects} />
 
         <section id="end" className="relative scroll-mt-20 px-5 pb-24 pt-4 text-center">
           <DecryptedText
-            text="END OF THE TOUR"
+            text={t.tech.endEyebrow}
             animateOn="view"
             speed={40}
             scrambleColor="#3b82f6"
             className="text-xs font-medium uppercase tracking-[0.35em] text-[var(--accent)]"
           />
           <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-            You’ve reached the bottom.
+            {t.tech.endHeading}
           </h2>
           <div className="mt-24 md:mt-28">
-            <BackToTopSling />
+            <BackToTopSling backToTop={t.sling.backToTop} pullHint={t.sling.pullHint} />
           </div>
         </section>
 
@@ -222,7 +233,7 @@ export default function TechnologyPage() {
                 href="/"
                 className="cursor-target transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
               >
-                Gateway
+                {t.nav.gateway}
               </Link>
               <Link
                 href="/creative"
@@ -238,7 +249,7 @@ export default function TechnologyPage() {
       <TargetCursor
         targetSelector="a, button, .cursor-target"
         cursorColor="#ffffff"
-        cursorColorOnTarget="#3b82f6"
+        cursorColorOnTarget="#ffffff"
         spinDuration={2.4}
         hoverDuration={0.2}
         parallaxOn

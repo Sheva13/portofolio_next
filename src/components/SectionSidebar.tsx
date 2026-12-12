@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react";
 import LineSidebar from "@/components/LineSidebar";
 
-const TARGETS = [
+const DEFAULT_TARGETS = [
   { label: "Top", id: "top" },
   { label: "Tech Stack", id: "tech-stack" },
   { label: "Projects", id: "projects" },
   { label: "End", id: "end" },
 ];
+
+export type SidebarTarget = { label: string; id: string };
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -17,7 +19,8 @@ function scrollToId(id: string) {
   el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
 }
 
-export default function SectionSidebar() {
+export default function SectionSidebar({ targets = DEFAULT_TARGETS }: { targets?: SidebarTarget[] }) {
+  const TARGETS_FOR_SPY = targets;
   const [active, setActive] = useState(0);
 
   // Scrollspy: the active marker follows whichever section has scrolled
@@ -29,7 +32,7 @@ export default function SectionSidebar() {
       ticking = false;
       const line = window.innerHeight * 0.4;
       let next = 0;
-      TARGETS.forEach((target, index) => {
+      TARGETS_FOR_SPY.forEach((target, index) => {
         const el = document.getElementById(target.id);
         if (el && el.getBoundingClientRect().top <= line) next = index;
       });
@@ -57,7 +60,7 @@ export default function SectionSidebar() {
           (key + defaultActive) whenever the scrollspy section changes. */}
       <LineSidebar
         key={active}
-        items={TARGETS.map((t) => t.label)}
+        items={targets.map((t) => t.label)}
         accentColor="#3b82f6"
         textColor="#b8c4d3"
         markerColor="#2563eb"
@@ -73,7 +76,7 @@ export default function SectionSidebar() {
         defaultActive={active}
         onItemClick={(index) => {
           setActive(index);
-          const target = TARGETS[index];
+          const target = targets[index];
           if (target) scrollToId(target.id);
         }}
       />

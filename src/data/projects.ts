@@ -8,6 +8,7 @@ export const TECH_TITLES: Record<string, string> = {
   cplusplus: "C++",
   nextdotjs: "Next.js",
   react: "React",
+  flutter: "Flutter",
   laravel: "Laravel",
   fastapi: "FastAPI",
   qt: "Qt",
@@ -35,6 +36,7 @@ export const LOGO_LOOP_SLUGS = [
   "cplusplus",
   "nextdotjs",
   "react",
+  "flutter",
   "laravel",
   "fastapi",
   "qt",
@@ -68,6 +70,7 @@ export type Project = {
   techChips: string[];
   repo: string;
   demo?: string;
+  mobileRepo?: string;
   accentFrom: string;
   accentTo: string;
 };
@@ -78,12 +81,12 @@ export const PROJECTS: Project[] = [
     title: "Android-Auditor",
     initials: "AA",
     summary:
-      "A native desktop app for Android security investigation over USB/ADB. It inventories third-party packages, pulls split APKs with SHA-256 verification, and statically analyses them with aapt2/apksigner into immutable evidence — proven on a real device, no root required.",
-    status: "In development — Phase 1 complete, Phase 2–3 in progress",
+      "A desktop app that helps you inspect Android apps over a USB connection. You can browse what is installed on your phone, pull an app's files, and read a plain summary of its permissions and components. It works without root, so nothing on the phone has to be changed.",
+    status: "In development",
     categories: ["Desktop", "Security"],
     featured: true,
     logos: ["cplusplus", "qt", "cmake", "android"],
-    techChips: ["ADB", "aapt2", "apksigner", "SHA-256 evidence"],
+    techChips: ["ADB", "aapt2", "apksigner", "Static analysis"],
     repo: "https://github.com/Sheva13/Android-Auditor",
     accentFrom: "#1d4ed8",
     accentTo: "#172554",
@@ -93,11 +96,11 @@ export const PROJECTS: Project[] = [
     title: "Chess Review",
     initials: "CR",
     summary:
-      "A free, local, and private chess analysis tool powered by Stockfish 19. Import PGN/FEN games and review every move with classifications, accuracy and evaluation graphs, best-move suggestions, and position exploration — no account, no subscription.",
-    status: "Usable milestone reached — calibration & polish",
+      "A chess analysis app powered by Stockfish. Paste or upload a game and it walks you through every move, shows where things went wrong, suggests better moves, and scores your accuracy. It is made for players who want to understand their games a little better after playing.",
+    status: "Ready to use",
     categories: ["Web App"],
     logos: ["nextdotjs", "react", "typescript", "tailwindcss", "sqlite", "nodedotjs"],
-    techChips: ["Stockfish 19", "chess.js", "react-chessboard", "SSE"],
+    techChips: ["Stockfish 19", "chess.js", "react-chessboard", "Progress updates"],
     repo: "https://github.com/Sheva13/chess_review",
     accentFrom: "#14532d",
     accentTo: "#052e16",
@@ -107,12 +110,13 @@ export const PROJECTS: Project[] = [
     title: "Klinik Gigi",
     initials: "KG",
     summary:
-      "A full-stack dental clinic information system built with Laravel and Vite, carrying a substantial 221-commit development history.",
-    status: "200+ commits of development history",
+      "A Flutter mobile app for a dental clinic, built by an eight person team. This repository is the Laravel backend behind it, serving the patient and service data the app relies on.",
+    status: "",
     categories: ["Web App"],
-    logos: ["php", "laravel", "vite", "javascript"],
+    logos: ["flutter", "php", "laravel", "vite", "javascript"],
     techChips: [],
     repo: "https://github.com/Sheva13/klinik_gigi",
+    mobileRepo: "https://github.com/wikadprly/klinikgigi",
     accentFrom: "#155e75",
     accentTo: "#083344",
   },
@@ -121,8 +125,8 @@ export const PROJECTS: Project[] = [
     title: "PhishLens",
     initials: "PL",
     summary:
-      "An ethical-hacking course project that detects phishing in URLs, emails (.eml), and text messages. Each analysis is passive — it never opens the target — and returns a verdict, a 0–100 score, indicators, and recommended actions.",
-    status: "Course project — in progress",
+      "A tool that helps you spot phishing in links, emails, and text messages. Send it something suspicious and you get a risk score with the reasons behind it, so you can see what looks off before you click or reply.",
+    status: "In development",
     categories: ["Web App", "Security"],
     logos: ["nextdotjs", "typescript", "tailwindcss", "python", "fastapi", "postgresql", "docker", "scikitlearn", "pydantic"],
     techChips: ["Random Forest", "TF-IDF + LogReg", "Alembic"],
@@ -135,11 +139,11 @@ export const PROJECTS: Project[] = [
     title: "Kompensasi Bebas Masalah",
     initials: "KB",
     summary:
-      "A semester-4 PBL team project: a Next.js + Prisma web application for the Kompensasi Bebas Masalah program, deployed live on Vercel.",
-    status: "Live on Vercel",
+      "A web app used to manage the Kompensasi Bebas Masalah program on campus. It helps keep the process organised for the students and staff involved. I built this one with a team.",
+    status: "Live online",
     categories: ["Web App"],
     logos: ["nextdotjs", "react", "typescript", "tailwindcss", "prisma", "vercel"],
-    techChips: ["Team PBL project"],
+    techChips: [],
     repo: "https://github.com/Akbarrama447/nextJS_kompensasi_bebas_masalah",
     demo: "https://next-js-kompensasi-bebas-masalah.vercel.app",
     accentFrom: "#3730a3",

@@ -1,8 +1,11 @@
 import Link from "next/link";
 import CursorGrid from "@/components/CursorGrid";
+import LanguageToggle from "@/components/LanguageToggle";
 import Lanyard from "@/components/Lanyard";
+import { getDict } from "@/lib/lang";
 
-export default function Home() {
+export default async function Home() {
+  const { lang, t } = await getDict();
   return (
     <main className="relative flex h-svh flex-col overflow-hidden bg-[var(--background)] text-[var(--text)]">
       {/* AmbientBackground dimatikan sementara (file tetap ada, tinggal render lagi untuk mengaktifkan) */}
@@ -31,6 +34,10 @@ export default function Home() {
         />
       </div>
 
+      <div className="absolute right-5 top-5 z-30 md:right-10">
+        <LanguageToggle initialLang={lang} />
+      </div>
+
       <header className="relative z-10 px-6 pt-7 text-center md:pt-10">
         <div className="flex items-center justify-center gap-4">
           <span
@@ -38,7 +45,7 @@ export default function Home() {
             className="h-px w-10 bg-gradient-to-r from-transparent to-[var(--accent)] md:w-16"
           />
           <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-[var(--text-secondary)] md:text-xs">
-            Welcome to my space
+            {t.gateway.welcome}
           </p>
           <span
             aria-hidden
@@ -58,10 +65,7 @@ export default function Home() {
       </header>
 
       <section aria-label="Farrel Sheva Basudewa's lanyard" className="relative z-0 min-h-0 flex-1">
-        <p className="sr-only">
-          Lanyard showing Multimedia Designer on the front. Drag it to swing, click the card to flip it
-          over and see the Software Developer side.
-        </p>
+        <p className="sr-only">{t.gateway.lanyardSr}</p>
         <Lanyard
           frontImage="/lanyard/multimedia-front.webp"
           backImage="/lanyard/software-front.webp"
@@ -88,7 +92,7 @@ export default function Home() {
           >
             ←
           </span>
-          Portofolio Multimedia
+          {t.gateway.exploreMultimedia}
         </span>
         <span
           aria-hidden
@@ -102,7 +106,7 @@ export default function Home() {
         className="group absolute right-5 top-1/2 z-20 -translate-y-1/2 py-2 text-right text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:right-10"
       >
         <span className="whitespace-nowrap text-lg font-medium tracking-wide md:text-2xl">
-          Portofolio Software
+          {t.gateway.exploreSoftware}
           <span
             aria-hidden
             className="ml-2 inline-block text-[var(--accent)] transition-transform group-hover:translate-x-1"
@@ -117,7 +121,7 @@ export default function Home() {
       </Link>
 
       <p className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-[11px] tracking-wide text-[var(--text-secondary)] md:text-xs">
-        Drag the lanyard <span aria-hidden>·</span> Click the card to flip it
+        {t.gateway.hint}
       </p>
     </main>
   );

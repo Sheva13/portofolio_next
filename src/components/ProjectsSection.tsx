@@ -1,10 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import DecryptedText from "@/components/DecryptedText";
 import FadeContent from "@/components/FadeContent";
 import FolderFloat from "@/components/FolderFloat";
-import { PROJECTS, TECH_TITLES, type Project } from "@/data/projects";
+import type { TechProjectView } from "@/db/queries";
+import type { Dict } from "@/lib/i18n";
+
+type ProjectsDict = Dict["projects"];
 
 const FILTERS = ["All", "Web App", "Desktop", "Security"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -13,20 +17,22 @@ function scrollBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
-function TechRow({ project }: { project: Project }) {
+function TechRow({ project }: { project: TechProjectView }) {
+  const withLogo = project.technologies.filter((t) => t.logo);
+  const chips = project.technologies.filter((t) => !t.logo).map((t) => t.nama);
   return (
     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-      {project.logos.map((slug) => (
+      {withLogo.map((t) => (
         <img
-          key={slug}
-          src={`/tech/${slug}.svg`}
-          alt={TECH_TITLES[slug] ?? slug}
-          title={TECH_TITLES[slug] ?? slug}
+          key={t.kode}
+          src={`/tech/${t.logo}`}
+          alt={t.nama}
+          title={t.nama}
           className="h-5 w-5"
           loading="lazy"
         />
       ))}
-      {project.techChips.map((chip) => (
+      {chips.map((chip) => (
         <span
           key={chip}
           className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]"
@@ -38,17 +44,25 @@ function TechRow({ project }: { project: Project }) {
   );
 }
 
-function ProjectLinks({ project }: { project: Project }) {
+function ProjectLinks({ project, t }: { project: TechProjectView; t: ProjectsDict }) {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
-      <a
-        href={project.repo}
-        target="_blank"
-        rel="noreferrer"
+      <Link
+        href={`/technology/projects/${project.slug}`}
         className="cursor-target text-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent-bright)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
       >
-        Repository <span aria-hidden>↗</span>
-      </a>
+        {t.viewDetails} <span aria-hidden>→</span>
+      </Link>
+      {project.repo ? (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noreferrer"
+          className="cursor-target text-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent-bright)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+        >
+          {t.repository} <span aria-hidden>↗</span>
+        </a>
+      ) : null}
       {project.demo ? (
         <a
           href={project.demo}
@@ -56,24 +70,34 @@ function ProjectLinks({ project }: { project: Project }) {
           rel="noreferrer"
           className="cursor-target text-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent-bright)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
-          Live demo <span aria-hidden>↗</span>
+          {t.liveDemo} <span aria-hidden>↗</span>
+        </a>
+      ) : null}
+      {project.mobileRepo ? (
+        <a
+          href={project.mobileRepo}
+          target="_blank"
+          rel="noreferrer"
+          className="cursor-target text-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent-bright)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+        >
+          {t.mobileApp} <span aria-hidden>↗</span>
         </a>
       ) : null}
     </div>
   );
 }
 
-function MediaPanel({ project, large = false }: { project: Project; large?: boolean }) {
-  const slug = project.logos[0];
+function MediaPanel({ project, large = false }: { project: TechProjectView; large?: boolean }) {
+  const logo = project.technologies.find((t) => t.logo)?.logo;
   return (
     <div
       aria-hidden
       className={`relative overflow-hidden ${large ? "min-h-56 lg:min-h-full" : "h-36 sm:h-auto sm:min-h-36"}`}
       style={{ backgroundImage: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})` }}
     >
-      {slug ? (
+      {logo ? (
         <img
-          src={`/tech/${slug}.svg`}
+          src={`/tech/${logo}`}
           alt=""
           className={`absolute -right-6 -top-6 rotate-12 opacity-20 ${large ? "h-56 w-56" : "h-32 w-32"}`}
         />
@@ -88,12 +112,12 @@ function MediaPanel({ project, large = false }: { project: Project; large?: bool
   );
 }
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ projects, t }: { projects: TechProjectView[]; t: ProjectsDict }) {
   const [filter, setFilter] = useState<Filter>("All");
 
   const filtered = useMemo(
-    () => (filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(filter))),
-    [filter],
+    () => (filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter))),
+    [filter, projects],
   );
   const featured = filtered.find((p) => p.featured);
   const rest = filtered.filter((p) => !p.featured);
@@ -112,19 +136,16 @@ export default function ProjectsSection() {
       <div className="flex flex-wrap items-start justify-between gap-10">
         <div className="max-w-xl">
           <DecryptedText
-            text="SELECTED WORKS"
+            text={t.selectedWorks}
             animateOn="view"
             speed={38}
             scrambleColor="#3b82f6"
             className="text-xs font-medium uppercase tracking-[0.35em] text-[var(--accent)]"
           />
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Five selected projects</h2>
-          <p className="mt-3 text-[var(--text-secondary)]">
-            Personal and team work from my GitHub — each one links to its repository. Open the folder to
-            jump straight to a project.
-          </p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{t.heading}</h2>
+          <p className="mt-3 text-[var(--text-secondary)]">{t.intro}</p>
 
-          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={t.filterLabel}>
             {FILTERS.map((f) => (
               <button
                 key={f}
@@ -137,7 +158,7 @@ export default function ProjectsSection() {
                     : "border border-[var(--border)] bg-[var(--surface)]/60 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text)]"
                 }`}
               >
-                {f}
+                {t.filters[f]}
               </button>
             ))}
           </div>
@@ -145,9 +166,9 @@ export default function ProjectsSection() {
 
         <div className="relative z-20 shrink-0">
           <FolderFloat
-            items={PROJECTS.map((p) => ({ label: p.title, value: p.slug }))}
-            label="Project files"
-            sublabel="Click a note to jump"
+            items={projects.map((p) => ({ label: p.title, value: p.slug }))}
+            label={t.folderLabel}
+            sublabel={t.folderSublabel}
             trigger="click"
             closeOnSelect
             width={280}
@@ -172,15 +193,24 @@ export default function ProjectsSection() {
               <MediaPanel project={featured} large />
               <div className="p-6 md:p-8">
                 <p className="text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent)]">
-                  Featured project
+                  {t.featured}
                 </p>
-                <h3 className="mt-2 text-2xl font-semibold md:text-3xl">{featured.title}</h3>
+                <h3 className="mt-2 text-2xl font-semibold md:text-3xl">
+                  <Link
+                    href={`/technology/projects/${featured.slug}`}
+                    className="transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  >
+                    {featured.title}
+                  </Link>
+                </h3>
                 <p className="mt-3 leading-relaxed text-[var(--text-secondary)]">{featured.summary}</p>
-                <p className="mt-4 text-sm text-[var(--text-secondary)]">
-                  <span className="font-medium text-[var(--text)]">Status:</span> {featured.status}
-                </p>
+                {featured.status ? (
+                  <p className="mt-4 text-sm text-[var(--text-secondary)]">
+                    <span className="font-medium text-[var(--text)]">{t.statusLabel}</span> {featured.status}
+                  </p>
+                ) : null}
                 <TechRow project={featured} />
-                <ProjectLinks project={featured} />
+                <ProjectLinks project={featured} t={t} />
               </div>
             </article>
           </FadeContent>
@@ -195,13 +225,22 @@ export default function ProjectsSection() {
               >
                 <MediaPanel project={project} />
                 <div className="min-w-0">
-                  <h3 className="text-xl font-semibold md:text-2xl">{project.title}</h3>
+                  <h3 className="text-xl font-semibold md:text-2xl">
+                    <Link
+                      href={`/technology/projects/${project.slug}`}
+                      className="transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
                   <p className="mt-2 leading-relaxed text-[var(--text-secondary)]">{project.summary}</p>
-                  <p className="mt-3 text-sm text-[var(--text-secondary)]">
-                    <span className="font-medium text-[var(--text)]">Status:</span> {project.status}
-                  </p>
+                  {project.status ? (
+                    <p className="mt-3 text-sm text-[var(--text-secondary)]">
+                      <span className="font-medium text-[var(--text)]">{t.statusLabel}</span> {project.status}
+                    </p>
+                  ) : null}
                   <TechRow project={project} />
-                  <ProjectLinks project={project} />
+                  <ProjectLinks project={project} t={t} />
                 </div>
               </article>
             </FadeContent>
