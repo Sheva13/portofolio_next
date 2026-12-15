@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { asc, eq, isNotNull } from "drizzle-orm";
 import { db } from "./index";
 import { karya, proyek, teknologi } from "./schema";
@@ -25,10 +27,17 @@ export type TechProjectView = {
   mobileRepo: string | null;
   accentFrom: string;
   accentTo: string;
+  preview: string | null;
 };
 
 function publicPath(lokasiFile: string): string {
   return lokasiFile.startsWith("public/") ? `/${lokasiFile.slice("public/".length)}` : `/${lokasiFile}`;
+}
+
+function previewPath(slug: string): string | null {
+  return existsSync(join(process.cwd(), "public/projects", `${slug}.webp`))
+    ? `/projects/${slug}.webp`
+    : null;
 }
 
 function deriveInitials(title: string): string {
@@ -61,6 +70,7 @@ export async function getProyek(): Promise<TechProjectView[]> {
     mobileRepo: r.alamatRepoMobile,
     accentFrom: r.warnaDari ?? "#2563eb",
     accentTo: r.warnaSampai ?? "#172554",
+    preview: previewPath(r.kode),
   }));
 }
 
@@ -145,6 +155,7 @@ export async function getProyekDetail(kode: string): Promise<ProyekDetail | null
     mobileRepo: r.alamatRepoMobile,
     accentFrom: r.warnaDari ?? "#2563eb",
     accentTo: r.warnaSampai ?? "#172554",
+    preview: previewPath(r.kode),
     masalah: pickNullable(r.masalah),
     peran: pickNullable(r.peran),
     proses: pickNullable(r.proses),

@@ -95,16 +95,26 @@ function MediaPanel({ project, large = false }: { project: TechProjectView; larg
       className={`relative overflow-hidden ${large ? "min-h-56 lg:min-h-full" : "h-36 sm:h-auto sm:min-h-36"}`}
       style={{ backgroundImage: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})` }}
     >
-      {logo ? (
+      {project.preview ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={project.preview}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+        />
+      ) : logo ? (
         <img
           src={`/tech/${logo}`}
           alt=""
           className={`absolute -right-6 -top-6 rotate-12 opacity-20 ${large ? "h-56 w-56" : "h-32 w-32"}`}
         />
       ) : null}
-      <span className="absolute bottom-4 left-5 text-4xl font-bold tracking-tight text-white/90 lg:text-5xl">
-        {project.initials}
-      </span>
+      {project.preview ? null : (
+        <span className="absolute bottom-4 left-5 text-4xl font-bold tracking-tight text-white/90 lg:text-5xl">
+          {project.initials}
+        </span>
+      )}
       <span className="absolute right-5 top-4 rounded-full bg-black/30 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-white/85">
         {project.categories.join(" · ")}
       </span>

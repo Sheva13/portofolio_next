@@ -79,7 +79,14 @@ export default async function ProjectDetailPage({
           className="relative mt-8 h-52 overflow-hidden rounded-3xl md:h-64"
           style={{ backgroundImage: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})` }}
         >
-          {firstLogo?.logo ? (
+          {project.preview ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={project.preview}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : firstLogo?.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={`/tech/${firstLogo.logo}`}
@@ -87,9 +94,11 @@ export default async function ProjectDetailPage({
               className="absolute -right-8 -top-8 h-64 w-64 rotate-12 opacity-20"
             />
           ) : null}
-          <span className="absolute bottom-5 left-6 text-6xl font-bold tracking-tight text-white/90 md:text-7xl">
-            {project.initials}
-          </span>
+          {project.preview ? null : (
+            <span className="absolute bottom-5 left-6 text-6xl font-bold tracking-tight text-white/90 md:text-7xl">
+              {project.initials}
+            </span>
+          )}
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
