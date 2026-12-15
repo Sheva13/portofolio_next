@@ -76,7 +76,7 @@ export default async function ProjectDetailPage({
 
         <div
           aria-hidden
-          className="relative mt-8 h-52 overflow-hidden rounded-3xl md:h-64"
+          className={`relative mt-8 overflow-hidden rounded-3xl ${project.preview ? "" : "h-52 md:h-64"}`}
           style={{ backgroundImage: `linear-gradient(135deg, ${project.accentFrom}, ${project.accentTo})` }}
         >
           {project.preview ? (
@@ -84,7 +84,7 @@ export default async function ProjectDetailPage({
             <img
               src={project.preview}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover"
+              className="block h-auto w-full"
             />
           ) : firstLogo?.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
