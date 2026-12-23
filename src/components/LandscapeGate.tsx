@@ -2,14 +2,14 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-const QUERY = "(pointer: coarse) and (max-width: 640px) and (orientation: portrait)";
+const QUERY = "(max-width: 640px) and (orientation: portrait)";
 
 /**
  * Portrait phones: renders the page rotated 90 degrees so it reads as
- * landscape. Touch laptops/desktops are excluded by the pointer: coarse
- * requirement; larger touch screens are excluded by the max-width cap.
- * There is intentionally no dismiss control while portrait — rotating the
- * device to landscape (or widening the window) removes the gate.
+ * landscape. Laptops and larger screens are excluded by the max-width cap
+ * (their windows are wider than 640px). There is intentionally no dismiss
+ * control while portrait — rotating the device to landscape (or widening
+ * the window) removes the gate.
  */
 export default function LandscapeGate({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(false);
