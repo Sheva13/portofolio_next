@@ -8,6 +8,7 @@ import DecryptedText from "@/components/DecryptedText";
 import FadeContent from "@/components/FadeContent";
 import GradientText from "@/components/GradientText";
 import Lanyard from "@/components/Lanyard";
+import LandscapeGate from "@/components/LandscapeGate";
 import MagnetLines from "@/components/MagnetLines";
 import OrbitImages from "@/components/OrbitImages";
 import ScrollParallax from "@/components/ScrollParallax";
@@ -32,6 +33,7 @@ export default async function CreativePage() {
     .filter((w) => w.category === "Photography")
     .map((w) => ({ src: w.img, alt: w.title }));
   return (
+    <LandscapeGate>
     <main
       id="top"
       className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]"
@@ -301,5 +303,6 @@ export default async function CreativePage() {
         clickEffect
       />
     </main>
+    </LandscapeGate>
   );
 }

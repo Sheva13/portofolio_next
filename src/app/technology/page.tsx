@@ -5,6 +5,7 @@ import DecryptedText from "@/components/DecryptedText";
 import FadeContent from "@/components/FadeContent";
 import GradientText from "@/components/GradientText";
 import Lanyard from "@/components/Lanyard";
+import LandscapeGate from "@/components/LandscapeGate";
 import LogoLoop from "@/components/LogoLoop";
 import ProjectsSection from "@/components/ProjectsSection";
 import SectionSidebar from "@/components/SectionSidebar";
@@ -20,6 +21,7 @@ export default async function TechnologyPage() {
   const projects = await getProyek();
   const logoItems = await getTeknologiLogoItems();
   return (
+    <LandscapeGate>
     <main id="top" className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]">
       {/* Uneven dark backdrop: graphite base with electric-blue light pools + vignette */}
       <div
@@ -264,5 +266,6 @@ export default async function TechnologyPage() {
         clickEffect
       />
     </main>
+    </LandscapeGate>
   );
 }

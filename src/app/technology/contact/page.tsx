@@ -2,11 +2,13 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import CursorGrid from "@/components/CursorGrid";
 import DecryptedText from "@/components/DecryptedText";
+import LandscapeGate from "@/components/LandscapeGate";
 import { getDict } from "@/lib/lang";
 
 export default async function TechnologyContactPage() {
   const { t } = await getDict();
   return (
+    <LandscapeGate>
     <main className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]">
       <div
         aria-hidden
@@ -97,5 +99,6 @@ export default async function TechnologyContactPage() {
         </p>
       </div>
     </main>
+    </LandscapeGate>
   );
 }

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import CursorGrid from "@/components/CursorGrid";
 import Lanyard from "@/components/Lanyard";
+import LandscapeGate from "@/components/LandscapeGate";
 import { getDict } from "@/lib/lang";
 
 export default async function Home() {
   const { t } = await getDict();
   return (
+    <LandscapeGate>
     <main className="relative flex h-svh flex-col overflow-hidden bg-[var(--background)] text-[var(--text)]">
       {/* AmbientBackground dimatikan sementara (file tetap ada, tinggal render lagi untuk mengaktifkan) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
@@ -119,5 +121,6 @@ export default async function Home() {
         {t.gateway.hint}
       </p>
     </main>
+    </LandscapeGate>
   );
 }

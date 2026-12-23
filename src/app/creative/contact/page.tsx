@@ -2,12 +2,14 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import ContactForm from "@/components/ContactForm";
 import DecryptedText from "@/components/DecryptedText";
+import LandscapeGate from "@/components/LandscapeGate";
 import MagnetLines from "@/components/MagnetLines";
 import { getDict } from "@/lib/lang";
 
 export default async function CreativeContactPage() {
   const { t } = await getDict();
   return (
+    <LandscapeGate>
     <main
       className="relative min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]"
       style={
@@ -104,5 +106,6 @@ export default async function CreativeContactPage() {
         </p>
       </div>
     </main>
+    </LandscapeGate>
   );
 }
